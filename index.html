@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подработка курьером в Самаре — свободный график, выплаты каждый день</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,Arial,sans-serif; background:#141414; color:#fff; line-height:1.5; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 20px; }
+  header { padding:28px 0 8px; }
+  .badge { display:inline-block; background:#2a2a2a; color:#f90; font-size:13px; padding:6px 14px; border-radius:20px; letter-spacing:.5px; }
+  h1 { font-size:30px; margin:18px 0 10px; line-height:1.2; }
+  h1 span { color:#f90; }
+  .sub { color:#bbb; font-size:16px; margin-bottom:26px; }
+  .hero-num { display:flex; gap:14px; margin-bottom:30px; }
+  .card { background:#1f1f1f; border-radius:14px; padding:16px 18px; flex:1; }
+  .card b { display:block; font-size:22px; color:#f90; }
+  .card small { color:#aaa; font-size:12px; }
+  .benefits { list-style:none; margin-bottom:34px; }
+  .benefits li { padding:10px 0 10px 34px; position:relative; border-bottom:1px solid #262626; font-size:16px; }
+  .benefits li:before { content:"✓"; position:absolute; left:2px; color:#f90; font-weight:bold; }
+  form { background:#1f1f1f; border-radius:16px; padding:22px 20px; margin-bottom:30px; }
+  form h2 { font-size:20px; margin-bottom:14px; }
+  input[type=text], input[type=tel] { width:100%; padding:14px; margin-bottom:12px; border-radius:10px; border:1px solid #333; background:#141414; color:#fff; font-size:16px; }
+  input::placeholder { color:#777; }
+  .check { display:flex; align-items:flex-start; gap:10px; font-size:12px; color:#999; margin:6px 0 16px; }
+  .check input { margin-top:2px; }
+  button { width:100%; padding:16px; border:none; border-radius:12px; background:#f90; color:#141414; font-size:18px; font-weight:bold; }
+  .ok { display:none; text-align:center; padding:24px 10px; }
+  .ok b { color:#f90; font-size:20px; }
+  footer { color:#777; font-size:12px; padding:10px 0 40px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">Подработка · Самара</span>
+    <h1>Курьером — <span>когда удобно</span> вам</h1>
+    <p class="sub">Пешком, на велосипеде или на своём авто. Подключение бесплатное.</p>
+    <div class="hero-num">
+      <div class="card"><b>до 5 000 ₽</b><small>доход в день*</small></div>
+      <div class="card"><b>1 день</b><small>срок выплат</small></div>
+    </div>
+  </header>
+
+  <ul class="benefits">
+    <li>Свободный график — от 3 часов в день</li>
+    <li>Выплаты каждый день</li>
+    <li>Пешком, на вело или на своём авто</li>
+    <li>Без опыта и собеседований</li>
+  </ul>
+
+  <form id="lead">
+    <h2>Оставить заявку</h2>
+    <input type="text" id="name" placeholder="Как вас зовут" required>
+    <input type="tel" id="phone" placeholder="Телефон" required>
+    <label class="check">
+      <input type="checkbox" id="agree" required>
+      <span>Согласен на обработку персональных данных</span>
+    </label>
+    <button type="submit">Отправить заявку</button>
+    <p class="ok" id="ok"><b>Заявка отправлена!</b><br>Мы свяжемся с вами в ближайшее время.</p>
+  </form>
+
+  <footer>
+    * Размер дохода зависит от количества выходов и города.<br>
+    © Сервис доставки, 2026
+  </footer>
+
+</div>
+<script>
+document.getElementById('lead').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.querySelector('button').style.display='none';
+  this.querySelector('.ok').style.display='block';
+  // TODO: подключить приём заявок (Яндекс Формы / Formspree / Telegram-бот)
+});
+</script>
+</body>
+</html>
