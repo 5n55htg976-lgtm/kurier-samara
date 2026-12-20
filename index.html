@@ -20,15 +20,8 @@
   .benefits { list-style:none; margin-bottom:34px; }
   .benefits li { padding:10px 0 10px 34px; position:relative; border-bottom:1px solid #262626; font-size:16px; }
   .benefits li:before { content:"✓"; position:absolute; left:2px; color:#f90; font-weight:bold; }
-  form { background:#1f1f1f; border-radius:16px; padding:22px 20px; margin-bottom:30px; }
-  form h2 { font-size:20px; margin-bottom:14px; }
-  input[type=text], input[type=tel] { width:100%; padding:14px; margin-bottom:12px; border-radius:10px; border:1px solid #333; background:#141414; color:#fff; font-size:16px; }
-  input::placeholder { color:#777; }
-  .check { display:flex; align-items:flex-start; gap:10px; font-size:12px; color:#999; margin:6px 0 16px; }
-  .check input { margin-top:2px; }
-  button { width:100%; padding:16px; border:none; border-radius:12px; background:#f90; color:#141414; font-size:18px; font-weight:bold; }
-  .ok { display:none; text-align:center; padding:24px 10px; }
-  .ok b { color:#f90; font-size:20px; }
+  .cta { display:block; text-align:center; padding:18px; border-radius:12px; background:#f90; color:#141414; font-size:18px; font-weight:bold; text-decoration:none; margin-bottom:30px; }
+  .note { text-align:center; color:#999; font-size:13px; margin:-18px 0 30px; }
   footer { color:#777; font-size:12px; padding:10px 0 40px; text-align:center; }
 </style>
 </head>
@@ -52,17 +45,8 @@
     <li>Без опыта и собеседований</li>
   </ul>
 
-  <form id="lead">
-    <h2>Оставить заявку</h2>
-    <input type="text" id="name" placeholder="Как вас зовут" required>
-    <input type="tel" id="phone" placeholder="Телефон" required>
-    <label class="check">
-      <input type="checkbox" id="agree" required>
-      <span>Согласен на обработку персональных данных</span>
-    </label>
-    <button type="submit">Отправить заявку</button>
-    <p class="ok" id="ok"><b>Заявка отправлена!</b><br>Мы свяжемся с вами в ближайшее время.</p>
-  </form>
+  <a class="cta" href="https://forms.yandex.ru/u/6b2840e595add56d2a91b561" target="_blank" rel="noopener">Оставить заявку</a>
+  <p class="note">Заявка занимает меньше минуты</p>
 
   <footer>
     * Размер дохода зависит от количества выходов и города.<br>
@@ -70,13 +54,5 @@
   </footer>
 
 </div>
-<script>
-document.getElementById('lead').addEventListener('submit', function(e){
-  e.preventDefault();
-  this.querySelector('button').style.display='none';
-  this.querySelector('.ok').style.display='block';
-  // TODO: подключить приём заявок (Яндекс Формы / Formspree / Telegram-бот)
-});
-</script>
 </body>
 </html>
